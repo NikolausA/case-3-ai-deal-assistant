@@ -29,3 +29,13 @@ Node.js, TypeScript, Express, Zod, dotenv, OpenAI-compatible API (OmniRoute), RE
 4. Собрать и запустить сервис одной командой: `npm start`.
 
 ## Пример запроса и результата
+
+bash node -e 'fetch("http://localhost:3000/webhooks/deal-analyze",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify({dealId:"6",messages:["Добрый день! Нужна интеграция сайта на Next.js с Битрикс24.","Бюджет 45000 рублей, мой номер +7 (999) 123-45-67, почта client@example.ru.","Договорились подготовить ТЗ до пятницы."]})}).then(async r=>console.log(r.status,await r.text()))'
+
+Пример ответа в режиме DRY_RUN=true:
+json { "dealId": "6", "dryRun": true, "analysis": { "budget": 45000, "summary": "Клиенту нужна интеграция сайта на Next.js с Битрикс24.", "nextStep": "Подготовить ТЗ до пятницы" } }
+
+## Видео-демо
+
+> **Примечание по продакшену:**
+> в локальном демо используется OpenAI-совместимый шлюз (OmniRoute с алиасом модели `ui-worker`). Поскольку клиент общается по стандартному контракту `/v1/chat/completions`, в боевом проекте в РФ достаточно заменить базовый URL, ключ и имя модели на Yandex AI Studio (YandexGPT / Alice AI), GigaChat API или корпоративный vLLM в контуре заказчика.
