@@ -37,5 +37,7 @@ json { "dealId": "6", "dryRun": true, "analysis": { "budget": 45000, "summary": 
 
 ## Видео-демо
 
+https://github.com/user-attachments/assets/0a198d9f-52b4-456f-82fa-cb0606fa6d6c
+
 > **Примечание по продакшену:**
 > в локальном демо используется OpenAI-совместимый шлюз (OmniRoute с алиасом модели `ui-worker`). Поскольку клиент общается по стандартному контракту `/v1/chat/completions`, в боевом проекте в РФ достаточно заменить базовый URL, ключ и имя модели на Yandex AI Studio (YandexGPT / Alice AI), GigaChat API или корпоративный vLLM в контуре заказчика.
